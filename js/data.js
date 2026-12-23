@@ -6,34 +6,41 @@ const PROFILE = {
   lab: 'https://sites.google.com/view/pom-labs-snut/home',
 };
 
-// Research themes. Each has one 3D scene (images/<id>.webp) and three simulated panels.
-const THEMES = [
-  { id: 'lsp', title: 'Laser-sustained plasma: a light source held by a laser',
-    where: 'POM Lab, SeoulTech, 2026',
-    text: ['In a laser-sustained plasma (LSP), a focused laser keeps a small xenon plasma burning inside a glass bulb. The result is a very bright, broadband source for inspection and spectroscopy.',
-      'Our CLEO Pacific Rim 2026 paper studies how noise passes through this system by using its transfer function.'],
-    alt: 'A red laser beam focused by a lens into a xenon bulb with a glowing plasma in front of a gold reflector',
-    link: ['10.1109/cleo-pr70283.2026.11765849', 'Read the paper'],
-    panels: [['Intensity of a focused laser beam near its waist, on a log scale.'], ['Transfer function of a simple low-pass model with a cut-off at 400 Hz.'], ['The same model in time: fast laser noise is smoothed in the emitted light.']] },
-  { id: 'spec', title: 'Measuring the temperature inside a plasma scrubber',
-    where: 'POM Lab, SeoulTech, 2025 to present',
-    text: ['Plasma scrubbers clean the exhaust gas of semiconductor processes, and their efficiency depends on the plasma. The goal of this project is to measure the temperature in the plasma chamber from the light it emits, without touching the plasma.',
-      'I develop a spatial heterodyne spectrometer, an interferometer with no moving parts that records a whole spectrum in one image. I also train machine learning models on simulated spectra, so that the temperature can be predicted without a slow fit for every measurement.'],
-    alt: 'Spectrometer on an optical table: a violet plasma, a beam splitter, two gratings and a detector showing interference fringes',
-    panels: [['Interference fringes of five argon lines on the detector.'], ['The spectrum recovered from b by Fourier transform. Labels are in nanometres.'], ['Rotational band of N₂⁺ at 391 nm. The tail grows as the gas gets hotter.']] },
-  { id: 'slm', title: 'Square laser patterns that reveal surface cracks',
-    where: 'POM Lab, SeoulTech, 2026',
-    text: ['A spatial light modulator (SLM) turns one laser beam into a square pattern of equal spots. The pattern heats the edges of a chip package in one step, which suits inspection on a production line.',
-      'The target is cracks on the surface of the epoxy moulding compound (EMC) that protects the chip. A crack changes how the heated surface behaves, and speckle interferometry can show this change as phase.'],
-    alt: 'A spatial light modulator sends a square array of laser spots onto the edges of a chip package',
-    panels: [['Computed hologram phase for the modulator.'], ['The square spot pattern this hologram makes at the focus.'], ['Simulated speckle phase map. The fringes break at a crack.']] },
-  { id: 'car', title: 'Sensor fusion for vehicle classification',
-    where: 'Hanoi University of Science and Technology, 2024 to 2026',
-    text: ['Sensor fusion combines several small, low-cost sensors to classify the vehicles in traffic. A laser rangefinder gives the shape and an infrared sensor gives the heat pattern, and together they reached 94% average accuracy. In a related study, one magnetic sensor under the lane marking separated legal driving from lane crossing with 89.75% accuracy.',
-      'The neural networks are light enough for embedded boards. This work led to my engineering thesis and three journal papers.'],
-    alt: 'A car on a wet road, scanned by a green laser fan, with blue magnetic field lines and a sensor in the lane marking',
-    link: ['10.58845/jstt.utt.2026.en.6.5.364-377', 'Read the latest paper'],
-    panels: [['Magnetic field around a vehicle, modelled as two dipoles.'], ['Vertical field at the sensor for a car in its lane and a car crossing the line.'], ['Height profile and infrared signal of a passing car.']] },
+// Projects. A project has one or more parts. Each part has a scene (images/<id>.webp) and panels b, c, d (images/panels/<id>-b.webp ...).
+// "labels" are [text, x %, y %] on the scene.
+const PROJECTS = [
+  { id: 'scrubber', color: '#ff86b4', name: 'Plasma scrubber', title: 'Measuring the temperature inside a plasma scrubber', thumb: 'shs',
+    text: 'A plasma scrubber breaks down toxic exhaust gas from semiconductor processes. How well it works depends on the plasma temperature. I measure this temperature from the light of the plasma, through a window of the chamber, with optical emission spectroscopy (OES).',
+    facts: [['Goal', 'Gas temperature of the plasma, without touching it'], ['Principle', 'The rotational lines of nitrogen molecules change shape with temperature'], ['Where', 'POM Lab, SeoulTech, 2025 to present']],
+    parts: [
+      { id: 'uv', label: 'Ultraviolet', title: 'A machine learning model for mixed gases',
+        text: ['Between 335 and 395 nm, the bands of several species overlap, such as N₂, N₂⁺ and CN. Fitting such a mixed spectrum step by step takes minutes.', 'I simulate many mixed spectra with known temperatures and added noise, and train a model on them. The model then reads the temperature of a new spectrum in milliseconds.'],
+        alt: 'Luminous ridges: simulated ultraviolet spectra of the gas mixture, from cold in blue to hot in yellow', cap: 'Simulated spectra of a gas mixture. Each line is one temperature, from 1000 K (blue) to 8000 K (yellow).',
+        panels: ['A mixed spectrum and the three species inside it.', 'The N₂⁺ band spreads to shorter wavelengths as the gas gets hotter.', 'A linear model trained on 20,000 simulated mixtures, tested on new ones with 2.5% noise.'] },
+      { id: 'shs', label: 'Visible to near infrared', title: 'A spatial heterodyne spectrometer with about 80 pm resolution',
+        text: ['Light from the chamber goes through a fibre into an interferometer whose two mirrors are replaced by gratings. Each wavelength makes its own fringe pattern, so one image holds the whole spectrum and nothing has to move.', 'The temperature comes from the nitrogen bands, N₂ (B–A), between about 740 and 760 nm. Neon and argon lamps are used only for calibration: neon sets the wavelength scale and argon checks it.'],
+        alt: 'Plasma chamber with a window, a lens and a fibre that lead light to a spectrometer with a beam splitter, two gratings and a camera', cap: 'From the plasma chamber to the interferogram. Component sizes are not to scale.', labels: [['Plasma chamber', 19.8, 3.8], ['Lens', 35.6, 26], ['Fibre', 35.1, 68.8], ['Parabolic mirror', 66.9, 79.7], ['Band-pass filter', 70, 63.5], ['Beam splitter', 56.5, 43.5], ['Grating 1', 52.0, 34.3], ['Grating 2', 66.9, 31.6], ['Camera', 94.1, 57.0], ['Interferogram', 90.2, 27.6]],
+        panels: ['Simulated interferogram of nitrogen. All wavelengths meet in the bright central fringe.', 'Nitrogen spectrum recovered from b and the temperature fit. The simulated input was 1500 K.', 'Calibration: neon lines set the wavelength scale, argon lines test it. Labels are in nanometres.'] },
+    ] },
+  { id: 'beam', color: '#ffb03a', name: 'Laser beam shaping', title: 'Square laser patterns for crack inspection', thumb: 'slm',
+    text: 'Cracks on the surface of the epoxy moulding compound (EMC) can ruin a chip package. A spatial light modulator (SLM) shapes one high-power laser into a square pattern that heats the package edges in one step, so that cracks can be found on a production line.',
+    facts: [['Goal', 'Even heating along the package edges for crack detection'], ['Principle', 'A computed hologram controls the phase of the laser'], ['Where', 'POM Lab, SeoulTech, 2026']],
+    parts: [
+      { id: 'slm', label: '', title: 'Shape the pattern and blur the zero order',
+        text: ['An SLM never controls all of the light. The rest stays in the “zero order” and focuses into one hot spot that can damage the sample or spoil the pattern.', 'My algorithm adds a lens phase to the hologram. The square pattern then forms in a different plane from the zero-order focus, so the leftover light spreads into a weak, wide disc. The optimisation includes this disc when it balances the spots.'],
+        alt: 'A spatial light modulator sends a square array of laser spots onto the edges of a chip package, with a faint blurred zero order in the centre', cap: 'The modulator sends a square of equal spots onto the package. The faint wide beam is the blurred zero order.', labels: [['Laser', 66, 9], ['Spatial light modulator', 22.5, 12], ['Zero order, blurred', 31, 59], ['Chip package (EMC)', 84, 77]],
+        panels: ['Computed hologram: square pattern plus lens phase.', 'Without blur, 5% leftover light makes a spot almost as strong as the pattern.', 'With blur, the peak of the zero order drops to about 3% of a pattern spot.'] },
+    ] },
+  { id: 'traffic', color: '#5fe0a0', name: 'Sensor fusion', title: 'Sensor fusion for vehicle classification', thumb: 'car',
+    text: 'Traffic systems need to know which vehicles pass and whether they keep their lane. I combine small, low-cost sensors with neural networks that are light enough for embedded boards.',
+    facts: [['Goal', 'Classify vehicles and detect lane crossing'], ['Principle', 'Each sensor sees a different property: shape, heat or magnetic field'], ['Where', 'Hanoi University of Science and Technology, 2024 to 2026']],
+    parts: [
+      { id: 'car', label: '', title: 'Shape, heat and magnetic field',
+        text: ['A laser rangefinder gives the shape of the vehicle and an infrared sensor gives its heat pattern. Together they reached 94% average accuracy. In a related study, one magnetic sensor under the lane marking separated normal driving from lane crossing with 89.75% accuracy.', 'This work led to my engineering thesis and three journal papers.'],
+        alt: 'A car on a wet road, scanned by a green laser fan, with blue magnetic field lines and a sensor in the lane marking', cap: 'Laser rangefinder (green), magnetic field of the vehicle (blue) and magnetic sensor in the lane marking (yellow).',
+        links: [['10.58845/jstt.utt.2026.en.6.5.364-377', 'Attention fusion under noise'], ['10.58845/jstt.utt.2026.en.6.1.112-123', 'Rangefinder and infrared'], ['10.58845/jstt.utt.2025.en.5.3.98-111', 'Magnetic sensor']],
+        panels: ['Magnetic field around a vehicle, modelled as two dipoles.', 'Vertical field at the sensor for a car in its lane and a car crossing the line.', 'Height profile and infrared signal of a passing car.'] },
+    ] },
 ];
 
 const PUBS = [
