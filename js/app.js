@@ -3,8 +3,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
 
 // static content
-$('profiles').innerHTML = link(PROFILE.scholar, 'Google Scholar') + link(PROFILE.linkedin, 'LinkedIn') + link(PROFILE.lab, 'POM Lab website') + `<a href="mailto:${PROFILE.email}">Email</a>`;
-$('time').innerHTML = TIMELINE.map(([w, t, d]) => `<li><span class="meta">${w}</span><div><b>${t}</b>${d.replace('Precision Optics Metrology Lab', link(PROFILE.lab, 'Precision Optics Metrology Lab'))}</div></li>`).join('');
+$('profiles').innerHTML = link(PROFILE.scholar, 'Google Scholar') + link(PROFILE.linkedin, 'LinkedIn') + link(PROFILE.lab, 'POM Lab website') + link(PROFILE.hust, 'HUST profile') + `<a href="mailto:${PROFILE.email}">Email</a>`;
+$('time').innerHTML = TIMELINE.map(([w, t, d, u]) => `<li><span class="meta">${w}</span><div><b>${t}</b>${d.replace('Precision Optics Metrology Lab', link(PROFILE.lab, 'Precision Optics Metrology Lab'))}${u ? '. ' + link(PROFILE[u], 'Staff profile') : ''}</div></li>`).join('');
 $('skills').innerHTML = SKILLS.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('');
 $('contact').innerHTML = `<p><b>Email</b><br><a href="mailto:${PROFILE.email}">${PROFILE.email}</a></p><p><b>Lab</b><br>${link(PROFILE.lab, 'Precision Optics Metrology Lab')}<br>Room 119, Frontier Building (32)<br>232 Gongneung-ro, Nowon-gu<br>Seoul 01811, Korea</p>`;
 

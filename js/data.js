@@ -4,6 +4,7 @@ const PROFILE = {
   scholar: 'https://scholar.google.com/citations?user=kERDBJgAAAAJ',
   linkedin: 'https://www.linkedin.com/in/tuan-nguyen-023902292/',
   lab: 'https://sites.google.com/view/pom-labs-snut/home',
+  hust: 'https://research.hust.edu.vn/tuan.nguyenvan?ws=sme',
 };
 
 // Projects. A project has one or more parts. Each part has a scene (images/<id>.webp) and panels b, c, d (images/panels/<id>-b.webp ...).
@@ -58,6 +59,7 @@ const QUERIES = ['query.author=Nguyen+Van+Tuan+Vu+Toan+Thang&filter=from-pub-dat
 
 const TIMELINE = [
   ['Sep 2025 to present', 'Master’s student in Optics', 'Precision Optics Metrology Lab, Department of Mechanical System Design Engineering, SeoulTech. Advisor: Prof. Joohyung Lee'],
+  ['Present', 'Teaching assistant (Trợ giảng)', 'School of Mechanical Engineering, Hanoi University of Science and Technology (HUST)', 'hust'],
   ['Feb to Apr 2025', 'Automation intern', 'Samsung Electronics Vietnam Thai Nguyen'],
   ['Sep 2023 to Aug 2024', 'Embedded intern', 'FPT Software'],
   ['Jan 2023 to Aug 2025', 'Head of Fablab-418M', 'Hanoi University of Science and Technology. Training and internal programming textbooks'],
